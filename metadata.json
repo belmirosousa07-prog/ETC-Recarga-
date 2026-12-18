@@ -1,0 +1,6 @@
+{
+  "name": "ETC RECARGA",
+  "description": "Plataforma profissional de comércio digital em Angola para recargas de Free Fire, Roblox, Dream League Soccer e serviços digitais.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

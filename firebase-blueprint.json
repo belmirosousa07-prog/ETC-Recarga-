@@ -1,0 +1,848 @@
+{
+  "entities": {
+    "AdminRole": {
+      "title": "AdminRole",
+      "description": "Trusted administrator marker document for RBAC access control.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 200
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "email", "createdAt"]
+    },
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private customer profile containing PII accessible only to the owner or administrators.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 200
+        },
+        "phone": {
+          "type": "string",
+          "maxLength": 32
+        },
+        "role": {
+          "type": "string",
+          "enum": ["customer", "admin"]
+        },
+        "accountStatus": {
+          "type": "string",
+          "enum": ["active", "inactive", "suspended", "blocked"]
+        },
+        "suspensionReason": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "displayName", "email", "role", "createdAt", "updatedAt"]
+    },
+    "Product": {
+      "title": "Product",
+      "description": "Digital recharge product item managed by administrators and publicly browsed by customers.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "category": {
+          "type": "string",
+          "enum": ["free-fire", "roblox", "dream-league-soccer"]
+        },
+        "name": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 140
+        },
+        "amountLabel": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "priceKz": {
+          "type": "number"
+        },
+        "originalPriceKz": {
+          "type": "number"
+        },
+        "imageUrl": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 400
+        },
+        "available": {
+          "type": "boolean"
+        },
+        "active": {
+          "type": "boolean"
+        },
+        "featured": {
+          "type": "boolean"
+        },
+        "popular": {
+          "type": "boolean"
+        },
+        "sortOrder": {
+          "type": "number"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "category",
+        "name",
+        "amountLabel",
+        "priceKz",
+        "imageUrl",
+        "description",
+        "available",
+        "active",
+        "featured",
+        "popular",
+        "sortOrder",
+        "updatedAt"
+      ]
+    },
+    "StoreSettings": {
+      "title": "StoreSettings",
+      "description": "Global fees, exchange rates, and public contact settings configurable by administrators.",
+      "type": "object",
+      "properties": {
+        "paypayFeePercent": {
+          "type": "number"
+        },
+        "afrimoneyFeePercent": {
+          "type": "number"
+        },
+        "unitelFeePercent": {
+          "type": "number"
+        },
+        "mastercardRateKz": {
+          "type": "number"
+        },
+        "visaRateKz": {
+          "type": "number"
+        },
+        "whatsappNumber": {
+          "type": "string",
+          "maxLength": 30
+        },
+        "supportEmail": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "tiktokUrl": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "facebookUrl": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "platformCommissionPercent": {
+          "type": "number"
+        },
+        "maintenanceMode": {
+          "type": "boolean"
+        },
+        "checkoutEnabled": {
+          "type": "boolean"
+        },
+        "registrationsEnabled": {
+          "type": "boolean"
+        },
+        "globalNoticeText": {
+          "type": "string",
+          "maxLength": 400
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "paypayFeePercent",
+        "afrimoneyFeePercent",
+        "unitelFeePercent",
+        "mastercardRateKz",
+        "visaRateKz",
+        "whatsappNumber",
+        "supportEmail",
+        "tiktokUrl",
+        "facebookUrl",
+        "updatedAt"
+      ]
+    },
+    "PaymentMethod": {
+      "title": "PaymentMethod",
+      "description": "Configured payment instruction method displayed after selection at checkout.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "code": {
+          "type": "string",
+          "enum": [
+            "multicaixa-1",
+            "multicaixa-2",
+            "paypay",
+            "afrimoney",
+            "unitel-money",
+            "visa",
+            "mastercard"
+          ]
+        },
+        "name": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "accountLabel": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "number": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "reference": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "holder": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "instructions": {
+          "type": "string",
+          "maxLength": 600
+        },
+        "feePercent": {
+          "type": "number"
+        },
+        "enabled": {
+          "type": "boolean"
+        },
+        "isCardGateway": {
+          "type": "boolean"
+        },
+        "sortOrder": {
+          "type": "number"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "code",
+        "name",
+        "number",
+        "reference",
+        "holder",
+        "instructions",
+        "feePercent",
+        "enabled",
+        "isCardGateway",
+        "sortOrder",
+        "updatedAt"
+      ]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Customer digital recharge order with server-enforced status workflow.",
+      "type": "object",
+      "properties": {
+        "orderNumber": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 40,
+          "pattern": "^[A-Z0-9\\-]+$"
+        },
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "customerName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "customerEmail": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 200
+        },
+        "customerPhone": {
+          "type": "string",
+          "maxLength": 32
+        },
+        "itemsSummary": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 500
+        },
+        "playerSummary": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 300
+        },
+        "itemCount": {
+          "type": "number"
+        },
+        "subtotalKz": {
+          "type": "number"
+        },
+        "feeKz": {
+          "type": "number"
+        },
+        "feePercentApplied": {
+          "type": "number"
+        },
+        "totalKz": {
+          "type": "number"
+        },
+        "totalUsd": {
+          "type": "number"
+        },
+        "exchangeRateUsed": {
+          "type": "number"
+        },
+        "paymentMethodId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "paymentMethodName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "Aguardando pagamento",
+            "Comprovativo recebido",
+            "Em verificação",
+            "Pagamento confirmado",
+            "Em processamento",
+            "Entregue",
+            "Rejeitado",
+            "Cancelado"
+          ]
+        },
+        "receiptFileName": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "receiptStoragePath": {
+          "type": "string",
+          "maxLength": 350
+        },
+        "receiptMimeType": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "receiptSizeBytes": {
+          "type": "number"
+        },
+        "receiptUploaded": {
+          "type": "boolean"
+        },
+        "idempotencyKey": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "promoCode": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "discountKz": {
+          "type": "number"
+        },
+        "refundStatus": {
+          "type": "string",
+          "enum": ["none", "requested", "approved", "rejected"]
+        },
+        "refundAmountKz": {
+          "type": "number"
+        },
+        "refundNote": {
+          "type": "string",
+          "maxLength": 400
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "orderNumber",
+        "userId",
+        "customerName",
+        "customerEmail",
+        "itemsSummary",
+        "playerSummary",
+        "itemCount",
+        "subtotalKz",
+        "feeKz",
+        "feePercentApplied",
+        "totalKz",
+        "totalUsd",
+        "exchangeRateUsed",
+        "paymentMethodId",
+        "paymentMethodName",
+        "status",
+        "receiptUploaded",
+        "idempotencyKey",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "OrderItem": {
+      "title": "OrderItem",
+      "description": "Individual product line item inside an order subcollection.",
+      "type": "object",
+      "properties": {
+        "productId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "productName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 140
+        },
+        "category": {
+          "type": "string",
+          "enum": ["free-fire", "roblox", "dream-league-soccer"]
+        },
+        "amountLabel": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "quantity": {
+          "type": "number"
+        },
+        "unitPriceKz": {
+          "type": "number"
+        },
+        "lineTotalKz": {
+          "type": "number"
+        },
+        "playerId": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "nicknameOrUsername": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "extraAccountId": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        }
+      },
+      "required": [
+        "productId",
+        "productName",
+        "category",
+        "quantity",
+        "unitPriceKz",
+        "lineTotalKz",
+        "userId"
+      ]
+    },
+    "OrderHistoryEntry": {
+      "title": "OrderHistoryEntry",
+      "description": "Immutable status transition record for an order.",
+      "type": "object",
+      "properties": {
+        "orderId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "fromStatus": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "toStatus": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "note": {
+          "type": "string",
+          "maxLength": 400
+        },
+        "changedByUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "changedByEmail": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "orderId",
+        "userId",
+        "fromStatus",
+        "toStatus",
+        "note",
+        "changedByUid",
+        "changedByEmail",
+        "createdAt"
+      ]
+    },
+    "OrderReceipt": {
+      "title": "OrderReceipt",
+      "description": "Private payment proof metadata linked to a customer order.",
+      "type": "object",
+      "properties": {
+        "orderId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "fileName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "mimeType": {
+          "type": "string",
+          "enum": ["image/jpeg", "image/jpg", "image/png", "application/pdf"]
+        },
+        "sizeBytes": {
+          "type": "number"
+        },
+        "storagePath": {
+          "type": "string",
+          "maxLength": 350
+        },
+        "downloadUrl": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "uploadedToStorage": {
+          "type": "boolean"
+        },
+        "storageMode": {
+          "type": "string",
+          "enum": ["storage", "firestore"]
+        },
+        "chunkCount": {
+          "type": "number"
+        },
+        "verificationStatus": {
+          "type": "string",
+          "enum": ["Pendente de verificação", "Aprovado", "Rejeitado"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "orderId",
+        "userId",
+        "fileName",
+        "mimeType",
+        "sizeBytes",
+        "uploadedToStorage",
+        "verificationStatus",
+        "createdAt"
+      ]
+    },
+    "ReceiptChunk": {
+      "title": "ReceiptChunk",
+      "description": "Private base64 chunk of a receipt stored securely when Firebase Storage is unavailable.",
+      "type": "object",
+      "properties": {
+        "orderId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "receiptId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "chunkIndex": {
+          "type": "number"
+        },
+        "data": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 250000
+        }
+      },
+      "required": ["orderId", "receiptId", "userId", "chunkIndex", "data"]
+    },
+    "AdminLog": {
+      "title": "AdminLog",
+      "description": "Immutable administrative audit log recording sensitive management actions.",
+      "type": "object",
+      "properties": {
+        "actorUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "actorEmail": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "action": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "targetType": {
+          "type": "string",
+          "enum": [
+            "order",
+            "product",
+            "payment_method",
+            "settings",
+            "receipt",
+            "seed",
+            "user",
+            "admin",
+            "announcement",
+            "promo",
+            "refund",
+            "backup",
+            "session"
+          ]
+        },
+        "targetId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "details": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "actorUid",
+        "actorEmail",
+        "action",
+        "targetType",
+        "targetId",
+        "details",
+        "createdAt"
+      ]
+    },
+    "Announcement": {
+      "title": "Announcement",
+      "description": "Global platform announcement banner managed by administrators.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "message": { "type": "string", "minLength": 2, "maxLength": 400 },
+        "severity": { "type": "string", "enum": ["info", "promo", "warning"] },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "title", "message", "severity", "active", "updatedAt"]
+    },
+    "PromoCode": {
+      "title": "PromoCode",
+      "description": "Promotional discount code managed by administrators.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "code": { "type": "string", "minLength": 2, "maxLength": 40 },
+        "discountPercent": { "type": "number" },
+        "description": { "type": "string", "maxLength": 240 },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "code", "discountPercent", "description", "active", "updatedAt"]
+    },
+    "SystemError": {
+      "title": "SystemError",
+      "description": "Client/runtime error report visible strictly to administrators.",
+      "type": "object",
+      "properties": {
+        "source": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "message": { "type": "string", "minLength": 1, "maxLength": 600 },
+        "userEmail": { "type": "string", "maxLength": 200 },
+        "resolved": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["source", "message", "userEmail", "resolved", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/admins/{userId}": {
+      "schema": { "$ref": "#/entities/AdminRole" },
+      "description": "Trusted administrator role documents."
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private customer profile records isolated to owner or admin."
+    },
+    "/products/{productId}": {
+      "schema": { "$ref": "#/entities/Product" },
+      "description": "Public digital recharge catalog editable strictly by admins."
+    },
+    "/settings/{settingId}": {
+      "schema": { "$ref": "#/entities/StoreSettings" },
+      "description": "Global fees, exchange rates, and contact configuration."
+    },
+    "/paymentMethods/{methodId}": {
+      "schema": { "$ref": "#/entities/PaymentMethod" },
+      "description": "Available payment methods and transfer details."
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/Order" },
+      "description": "Customer orders isolated strictly to owner or admin."
+    },
+    "/orders/{orderId}/items/{itemId}": {
+      "schema": { "$ref": "#/entities/OrderItem" },
+      "description": "Line items belonging to an order."
+    },
+    "/orders/{orderId}/history/{entryId}": {
+      "schema": { "$ref": "#/entities/OrderHistoryEntry" },
+      "description": "Immutable order status transition trail."
+    },
+    "/orders/{orderId}/receipts/{receiptId}": {
+      "schema": { "$ref": "#/entities/OrderReceipt" },
+      "description": "Private uploaded payment proof metadata."
+    },
+    "/orders/{orderId}/receipts/{receiptId}/chunks/{chunkId}": {
+      "schema": { "$ref": "#/entities/ReceiptChunk" },
+      "description": "Private receipt content chunks accessible strictly to owner and admin."
+    },
+    "/adminLogs/{logId}": {
+      "schema": { "$ref": "#/entities/AdminLog" },
+      "description": "Immutable administrative audit logs."
+    },
+    "/announcements/{announcementId}": {
+      "schema": { "$ref": "#/entities/Announcement" },
+      "description": "Global platform banners publicly readable and editable strictly by admins."
+    },
+    "/promotions/{promoId}": {
+      "schema": { "$ref": "#/entities/PromoCode" },
+      "description": "Discount promo codes publicly readable and editable strictly by admins."
+    },
+    "/systemErrors/{errorId}": {
+      "schema": { "$ref": "#/entities/SystemError" },
+      "description": "Error logs submitted by signed-in users and readable/resolved strictly by admins."
+    }
+  }
+}
